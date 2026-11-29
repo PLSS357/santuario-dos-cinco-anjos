@@ -55,6 +55,9 @@ dialog{color:#f4ecd0;background:#171511;border:1px solid #817459;border-radius:1
 #stage.final-locked .p,#stage.final-locked #rs,#stage.final-locked #score,
 #stage.final-locked #lake{opacity:0;visibility:hidden;pointer-events:none}
 body.final-locked #tools,body:has(#stage.music-playing) #tools{display:none!important}
+
+/* Extend the sanctuary backdrop beyond the fixed 16:9 interactive stage. */
+body::before{content:"";position:fixed;inset:-24px;background-image:var(--sanctuary-background);background-position:center;background-size:cover;filter:blur(18px);pointer-events:none}
 </style></head><body>
 <main id="stage" aria-label="Santuário dos Cinco Anjos"><div id="glow"></div><div id="flash"></div><button id="lake" aria-label="Consultar revelações descobertas"></button><div id="phrase" class="great-vibes-regular" aria-live="polite"></div><div id="score" aria-label="Registro das notas"></div><button id="rs" type="button">↺ Resetar</button></main>
 <div id="veil" aria-hidden="true"></div><div id="audioStatus" role="status"></div>
@@ -63,6 +66,7 @@ body.final-locked #tools,body:has(#stage.music-playing) #tools{display:none!impo
 <dialog id="master"><h2>Modo Mestre</h2><p>Ctrl + M: abrir controles. O encerramento só pode ser reiniciado atualizando a página.</p><label>Volume <input id="volume" type="range" min="0" max="100" value="65"></label><label><input id="persist" type="checkbox"> Salvar revelações neste navegador</label><p>A música reconhecida será reproduzida enquanto a frase é exibida.</p><label>Revelar música <select id="songSelect"></select></label><button id="reveal">Revelar</button> <button id="startFinal">Ativar final</button> <button id="resetAll">Reiniciar tudo</button> <button id="hideTools">Ocultar controles</button> <button data-close>Fechar</button></dialog>
 <script>
 'use strict';
+document.body.style.setProperty('--sanctuary-background',getComputedStyle(document.getElementById('stage')).backgroundImage);
 const $=id=>document.getElementById(id);
 const NOTES=[
 {id:'d',symbol:'A',key:'a',frequency:587.33,x:49.9,y:14.5,staff:6,color:'#7ab8ff',flash:'#ff4d4d'},
